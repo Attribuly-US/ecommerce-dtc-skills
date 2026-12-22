@@ -1,276 +1,223 @@
 **English** | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
-# 🛍️ Attribuly AI Marketing Skills: Universal Analyst for ChatGPT, Claude, Codex & OpenClaw
+# Attribuly Ecommerce Marketing Skills
 
-<video src="https://6vfrj6gujshhc8ix.public.blob.vercel-storage.com/Easily%20connect%20Claude%20with%20AllyClaw.mp4" controls="controls" width="100%"></video>
+Open-source AI skills that analyze Shopify and WooCommerce marketing performance using [Attribuly](https://attribuly.com/) attribution data. Use them with Claude Code, Codex, Cursor, ChatGPT or OpenClaw to produce weekly reports, find out why ROAS changed, and decide where to move budget.
 
-<br />
+Attribuly is a visitor identification and abandoned cart recovery platform for Shopify brands, with built-in marketing attribution. This repository covers the attribution side.
 
-Your specialized **AI Marketing Partner for DTC Ecommerce (Shopify, WooCommerce, and more)**. Powered by Attribuly's first-party data, these **Shopify Data Analytics** skills provide autonomous marketing analysis, true ROAS tracking, and profit-first optimization for your online store using a robust **ChatGPT Marketing Prompt** framework and API logic.
+![An AI agent producing a weekly marketing report](assets/weekly-report-workflow.gif)
 
-## 🚀 How It Works (Workflow)
+## What you can ask
 
-```mermaid
-sequenceDiagram
-    actor User
-    participant Agent as AI Agent<br/>(Claude/ChatGPT/Cursor)
-    participant Local as Local Files<br/>(SKILL.md & references)
-    participant API as Attribuly Data API
+| Question | Skill |
+| :--- | :--- |
+| How did we do last week? | [`weekly-marketing-performance`](references/weekly-marketing-performance.md) |
+| Is anything off today? | [`daily-marketing-pulse`](references/daily-marketing-pulse.md) |
+| Why did Google Ads ROAS drop? | [`google-ads-performance`](references/google-ads-performance.md) |
+| Which Meta campaigns are working? | [`meta-ads-performance`](references/meta-ads-performance.md) |
+| Why don't Meta and Shopify numbers match? | [`attribution-discrepancy`](references/attribution-discrepancy.md) |
+| Where should I shift spend? | [`budget-optimization`](references/budget-optimization.md) |
+| Are my audiences overlapping? | [`audience-optimization`](references/audience-optimization.md) |
+| Are my tCPA or tROAS targets right? | [`bid-strategy-optimization`](references/bid-strategy-optimization.md) |
+| Where are shoppers dropping off? | [`funnel-analysis`](references/funnel-analysis.md) |
+| Is the landing page or the traffic the problem? | [`landing-page-analysis`](references/landing-page-analysis.md) |
+| Which Google creatives need replacing? | [`google-creative-analysis`](references/google-creative-analysis.md) |
+| Are my Meta ads fatigued? | [`meta-creative-analysis`](references/meta-creative-analysis.md) |
 
-    User->>Agent: "Analyze last week's Google Ads ROAS"
-    Agent->>Local: Read skill prompts & logic
-    Agent->>API: Request real Shopify/WooCommerce data<br/>(using ATTRIBULY_API_KEY)
-    API-->>Agent: Return true conversion metrics
-    Agent->>Agent: Apply decision framework
-    Agent-->>User: Provide actionable optimization recommendations
-```
+## Example output
 
-### Autonomous Diagnostics & Skill Chaining
+> Illustrative data, not from a real store. The format varies by agent and model.
 
-By setting up scheduled tasks (daily/weekly) or metric alerts, the skills can autonomously chain together to perform deep root-cause analysis:
+**Prompt:** `How did we do last week?`
 
-```mermaid
-graph TD
-    %% Triggers
-    T_Weekly[🗓️ Weekly Schedule<br/>Mon 09:00 AM] --> S_Weekly(weekly-marketing-performance)
-    T_Daily[⏱️ Daily Schedule<br/>09:00 AM] --> S_Daily(daily-marketing-pulse)
-    
-    %% Core Analysis
-    S_Weekly -->|Google ROAS Drops| D_Google(google-ads-performance)
-    S_Weekly -->|Meta CPA Rises| D_Meta(meta-ads-performance)
-    S_Weekly -->|CVR Drops| D_Funnel(funnel-analysis)
-    
-    %% Deep Dive
-    D_Google -->|CTR Issue| R_GoogleCreative(google-creative-analysis)
-    D_Meta -->|High Frequency| R_MetaCreative(meta-creative-analysis)
-    D_Funnel -->|High Bounce Rate| R_Landing(landing-page-analysis)
-    
-    %% Optimization
-    D_Google -->|Spend Inefficiency| O_Budget(budget-optimization)
-    D_Meta -->|Spend Inefficiency| O_Budget
-    
-    %% Styling
-    classDef trigger fill:#e1f5fe,stroke:#311b92,stroke-width:2px;
-    classDef core fill:#fff3e0,stroke:#e65100,stroke-width:2px;
-    classDef deep fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
-    
-    class T_Weekly,T_Daily trigger;
-    class S_Weekly,S_Daily core;
-    class D_Google,D_Meta,D_Funnel,R_GoogleCreative,R_MetaCreative,R_Landing,O_Budget deep;
-```
+| Channel | Spend | Attributed revenue | ROAS | ROAS, prior week | New customer ROAS |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Google Ads | $4,000 | $14,000 | 3.50 | 3.45 | 1.20 |
+| Meta Ads | $6,000 | $12,000 | 2.00 | 2.70 | 1.40 |
+| **Total** | **$10,000** | **$26,000** | **2.60** | **3.00** | **1.32** |
 
-### Why for Shopify & WooCommerce?
+**Finding:** Total ROAS fell 13% on flat spend. Meta accounts for the drop, while Google held steady.
 
-The main challenge for AI in marketing isn't just misattribution—it's that general AI lacks the full context from the initial ad click all the way to the final purchase. Traditional ad platforms (Meta, Google) only see their own fragmented pieces of the journey. For Shopify and WooCommerce merchants, these skills bridge that gap by using your store's real backend data. This provides the AI with the complete, end-to-end customer journey needed to reveal your **true profit margin, customer acquisition cost (CAC), and lifetime value (LTV)**, ensuring its marketing diagnoses and decisions are driven by actual revenue context.
+**Next step:** Check Meta click-through and conversion rates by campaign before moving budget. Google has the higher ROAS, but Meta still brings in more new customer revenue per dollar.
 
-### Core Capabilities:
+## Before you start
 
-<br />
+You need:
 
-- **True ROI & ROAS Focus** — Powered by Attribuly first-party attribution concepts (true ROAS, ncROAS, profit, margin, LTV, MER) to reduce Meta/Google over-attribution.
-- **Universal Compatibility** — Works with any AI agent capable of file reading and API calls (ChatGPT, Claude Code, Cursor, Trae, OpenClaw).
-- **Extensible Skills** — Built-in automated triggers. Autonomously analyze funnels, pacing, creatives, and discrepancies. No lock-in.
+- An Attribuly **Enterprise** plan or its 7-day free trial, both of which include API and MCP access
+- A Shopify or WooCommerce store connected to Attribuly
+- An Attribuly API key, found under **Settings → API Keys**
+- An AI agent that can read files and make API requests
 
-### What you can do:
+The skills are free under Apache 2.0, but the Attribuly API they rely on is only available on the Enterprise plan. You can try it with the [7-day Enterprise trial](https://attribuly.com/pricing/).
 
-- **Diagnostic:** Autonomously detect funnel bottlenecks and landing page friction.
-- **Performance:** Generate 30-second daily pacing scans or deep-dive weekly executive summaries.
-- **Creative:** Evaluate Google/Meta creatives against true profitability and identify fatigue.
-- **Optimization:** Get profit-first budget reallocation and audience tuning recommendations.
+**Just want to ask questions about your data?** The [Attribuly MCP server](https://attribuly.com/product/mcp/) connects ChatGPT, Codex and Claude through OAuth, with no API key. It also requires Enterprise. Use this repository when you also want the analysis steps and decision rules.
 
-## 💬 Common Prompts / 常见触发词 / よくあるトリガー
+## Quick start
 
-Try asking the agent any of the following to trigger specific skills:
+### Claude Code, Codex, Cursor and similar agents
 
-**English:**
+1. Clone the repository.
 
-- "How did we do last week? Generate a weekly report."
-- "How's Google Ads doing?"
-- "Where are users dropping off in the funnel?"
-- "Where should I shift my spend? Optimize budget."
-- "Analyze Google creatives and check for CTR issues."
-
-**中文 (Chinese):**
-
-- "上周表现如何？生成每周报告。"
-- "Google广告表现如何？"
-- "用户在转化漏斗的哪里流失了？"
-- "我应该把预算转移到哪里？优化一下预算。"
-- "分析Google素材并检查点击率问题。"
-
-**日本語 (Japanese):**
-
-- "先週のパフォーマンスはどうだった？週次レポートを作成して。"
-- "Google広告の調子はどう？"
-- "ユーザーはファネルのどこで離脱している？"
-- "どこに予算を移すべき？予算を最適化して。"
-- "Googleクリエイティブを分析してCTRの課題を確認して。"
-
-***
-
-## Table of Contents
-
-- [Available Skills](#available-skills)
-- [How to Use with Other AI Agents (Installation)](#how-to-use-with-other-ai-agents-installation)
-- [Managed Cloud Hosting (Deployment)](#managed-cloud-hosting-deployment)
-- [Technical Reference](#technical-reference)
-
-***
-
-## Available Skills
-
-### ✅ Ready (Available Now)
-
-- `weekly-marketing-performance` — Cross-channel weekly executive summary
-- `daily-marketing-pulse` — Daily anomaly detection & pacing (30-sec scan)
-- `google-ads-performance` — Deep dive into Google Ads / PMax efficiency
-- `meta-ads-performance` — Deep dive into Meta Ads (bridge iOS14 data gap)
-- `budget-optimization` — Profit-first budget reallocation rules
-- `audience-optimization` — Audience overlap and acquisition/retargeting split
-- `bid-strategy-optimization` — tCPA/tROAS targeting based on first-party data
-- `funnel-analysis` — End-to-end customer journey drop-off diagnosis
-- `landing-page-analysis` — Isolate traffic quality vs UX friction on landing pages
-- `attribution-discrepancy` — Quantify and diagnose reporting gaps between ad networks and backend
-- `google-creative-analysis` — Integrate Quality Score, PMax assets, and standardized evaluation rubrics for Google Ads
-- `meta-creative-analysis` — Analyze video engagement, creative placement performance, and detect creative fatigue for Meta Ads
-
-### 🔜 Coming Soon (Planned)
-
-- `tiktok-ads-performance`
-- `creative-fatigue-detector`
-- `product-performance`
-- `customer-journey-analysis`
-- `ltv-analysis`
-
-See the Technical Reference section below for detailed triggers and usage mapping.
-
-\---\*\*\*
-
-## How to Use with Other AI Agents (Installation)
-
-This repository contains structured prompts (`SKILL.md`) and logic definitions (`references/`). **Any LLM tool capable of file reading and API requests can use these skills natively.**
-
-### ⚠️ Prerequisite: Attribuly API Key (Required)
-
-Before installing the skills, you need an Attribuly API key. These skills rely heavily on Attribuly-exclusive metrics (like `new_order_roas` and true profit) to function autonomously. Regular AI models lack access to your real order data; our API bridges this gap.
-
-- **Data Privacy**: When running this via a local agent (like Claude Code or Cursor), your data analysis happens entirely on your local machine. The API only fetches aggregated metrics, ensuring your core business data remains secure and private.
-- **How to get your API key:**
-  1. Connect your Shopify or WooCommerce store to [Attribuly](https://attribuly.com) (14-day free trial available).
-  2. Navigate to Settings → API Keys in your dashboard.
-  3. Copy your API key (it should look like `att_xxxxxxxxxxxx`).
-
-### Option 1: CLI AI Agents (Claude Code, Cursor, Trae, Codex)
-
-1. **Clone the repository:**
    ```bash
    git clone https://github.com/Attribuly-US/ecommerce-dtc-skills.git
    cd ecommerce-dtc-skills
    ```
-2. **Set your API Key as an environment variable:**
+
+2. Set your API key as an environment variable. Don't paste it into a chat or commit it.
+
    ```bash
-   export ATTRIBULY_API_KEY="att_your_actual_key"
-   ```
-3. **Run your agent in the directory and prompt it:**
-   ```bash
-   claude -p "Read SKILL.md and generate a weekly marketing report for my store"
+   export ATTRIBULY_API_KEY="your_api_key"
    ```
 
-### Option 2: ChatGPT (Custom GPTs / Web)
+   In Windows PowerShell:
 
-1. Download the `references/` directory and upload the Markdown files as a **Knowledge Base** to your Custom GPT.
-2. Copy the system prompt instructions from `SKILL.md` into your GPT's **Instructions** field.
-3. Configure an **Action** using the Attribuly API endpoints described in the references, and authenticate with your API Key in the Action settings.
-
-### Option 3: OpenClaw (Native Support)
-
-For OpenClaw users, you can deploy it directly via the terminal:
-
-1. **Set the API Key:**
-   ```bash
-   openclaw config set skills.entries.attribuly-dtc-analyst.env.ATTRIBULY_API_KEY "att_your_actual_key"
+   ```powershell
+   $env:ATTRIBULY_API_KEY = "your_api_key"
    ```
-2. **Restart the Gateway:**
+
+3. Start your agent in this folder and ask:
+
+   ```text
+   Read SKILL.md and generate a weekly marketing report for my store.
+   ```
+
+<details>
+<summary><strong>ChatGPT (custom GPT)</strong></summary>
+
+1. Upload the Markdown files in `references/` as Knowledge.
+2. Add the instructions from `SKILL.md` to the GPT's Instructions. If they exceed the length limit, upload `SKILL.md` as Knowledge and tell the GPT to follow it.
+3. Create an Action for the Attribuly API endpoints described in `references/`, and store your API key in the Action's authentication settings.
+
+Keep the GPT private. Anyone who can use it may be able to query your store data.
+
+</details>
+
+<details>
+<summary><strong>OpenClaw</strong></summary>
+
+1. Install the skill from [ClawHub](https://clawhub.ai/alexchulee/skills/attribuly).
+2. Set your API key and restart the gateway.
+
    ```bash
+   openclaw config set skills.entries.attribuly-dtc-analyst.env.ATTRIBULY_API_KEY "your_api_key"
    openclaw gateway restart
    ```
-3. **Install via ClawHub:**
-   OpenClaw users can directly install the skill using the `clawhub` command:
-   ```bash
-   openclaw install https://clawhub.ai/alexchulee/attribuly
-   ```
 
-***
+</details>
 
-# Managed Cloud Hosting (AllyClaw)
+Prefer not to run it yourself? [AllyClaw](https://attribuly.com/product/allyclaw/) is the version hosted by Attribuly. Access is currently through a waitlist.
 
-| Feature               | Local Deployment (Open Source)                            | Cloud Version (Attribuly Managed)                                                |
-| :-------------------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| **Best For**          | Geek teams, Developers                                    | DTC Merchants, Marketers, Non-technical teams                                    |
-| **Cost**              | Free                                                      | $20/month (50% off first month)                                                  |
-| **Setup**             | Requires self-hosting, API config & environment tinkering | 1-minute out-of-the-box, Zero code required                                      |
-| **Maintenance**       | Manual updates, Self-maintained                           | Auto-updates, Zero maintenance                                                   |
-| **Core Advantage**    | Basic LLM invocation                                      | Intelligent multi-LLM orchestration, Operational management, Enterprise security |
-| **Advanced Features** | None                                                      | Organizational Long-term Memory (Coming soon)                                    |
+## How it works
 
-If you want to eliminate technical hassles and focus entirely on your marketing data, we highly recommend clicking the **Deploy to Attribuly Cloud** button at the top to start your cloud trial.
+1. Your agent reads `SKILL.md` and picks the skill that matches your question.
+2. It requests the metrics it needs from the Attribuly API.
+3. It applies the checks and decision rules in that skill's reference file.
+4. It returns findings and recommendations for you to review.
 
-***
+The skills also support optional read-only connections to [MySQL](data-sources/mysql-database-connector.md) and [ClickHouse](data-sources/clickhouse-database-connector.md).
 
-## Technical Reference
+### Scheduled reports
 
-### Skill Trigger Matrix
+The skills don't run on their own. To automate them, use your agent's scheduler or a cron job. Useful starting points:
 
-#### Automatic Triggers
+| When | Skill |
+| :--- | :--- |
+| Every Monday, 9:00 | `weekly-marketing-performance` |
+| Every day, 9:00 | `daily-marketing-pulse` |
+| ROAS falls more than 20% | `weekly-marketing-performance`, then the affected channel |
+| Conversion rate falls more than 15% | `funnel-analysis` |
+| Click-through rate falls more than 15% | `google-creative-analysis` or `meta-creative-analysis` |
+| Spend runs more than 30% over budget | `budget-optimization` |
 
-> **Note on Automation:** To achieve these automatic triggers, you must manually create scheduled tasks (such as cron jobs) or use the scheduling feature within your chosen AI agent platform to execute the corresponding prompts at the specified times or when specific metric thresholds are crossed.
+## Comparing platform and Attribuly ROAS
 
-| Condition              | Triggered Skill                                     | Priority |
-| :--------------------- | :-------------------------------------------------- | :------- |
-| Monday 09:00 AM        | `weekly-marketing-performance`                      | High     |
-| Daily 09:00 AM         | `daily-marketing-pulse`                             | Medium   |
-| ROAS drops >20%        | `weekly-marketing-performance` + channel drill-down | Critical |
-| CPA increases >20%     | Channel-specific performance skill                  | High     |
-| CTR drops >15%         | `creative-fatigue-detector`                         | Medium   |
-| CVR drops >15%         | `funnel-analysis`                                   | High     |
-| Spend >30% over budget | `budget-optimization`                               | Critical |
+Ad platforms and Attribuly credit orders differently, so their ROAS figures often disagree. The skills use the gap as a prompt for investigation:
 
-### Global API Parameters
+| Platform ROAS | Attribuly ROAS | What it may mean | What to do |
+| :--- | :--- | :--- | :--- |
+| Below 1.5 | Above 2.5 | The platform may undervalue the campaign | Don't pause it yet. Check its role early in the customer journey |
+| Above 3.0 | Below 1.5 | The platform may be over-crediting itself, often on brand or retargeting campaigns | Hold the budget and test incrementality |
+| Above 2.5 | Above 2.5 | Both sources agree it performs well | Consider raising the budget in steps |
+| Below 1.0 | Below 1.0 | Both sources agree it performs poorly | Reduce spend, or change the creative or audience |
 
-These defaults apply to ALL skills unless overridden:
+These thresholds are defaults. Adjust them to your margins and break-even ROAS.
 
-| Parameter   | Default Value | Notes                                                          |
-| :---------- | :------------ | :------------------------------------------------------------- |
-| `model`     | `linear`      | Linear attribution                                             |
-| `goal`      | `purchase`    | Purchase conversions (use dynamic goal code from Settings API) |
-| `version`   | `v2-4-2`      | API version                                                    |
-| `page_size` | `100`         | Max records per page                                           |
+## Metrics
 
-**Base URL:** `https://data.api.attribuly.com`
-**Authentication:** `ApiKey` header (Read from `ATTRIBULY_API_KEY` Environment Variable / Secret Manager. NEVER ask the user for this in chat.)
+| Metric | Definition |
+| :--- | :--- |
+| ROAS | Attributed revenue ÷ ad spend |
+| New customer ROAS (ncROAS) | Attributed revenue from new customers ÷ ad spend |
+| MER | Total revenue ÷ total marketing spend |
+| CPA | Ad spend ÷ conversions |
+| Conversion rate (CVR) | Conversions ÷ clicks |
+| LTV | Total sales ÷ unique customers |
+| Net profit | Sales − shipping − ad spend − cost of goods − taxes − fees |
 
-### Decision Framework: Compare Platform vs. Attribuly Metrics
+## API defaults
 
-| Scenario       | Platform ROAS | Attribuly ROAS | Diagnosis                                            | Action                                                    |
-| :------------- | :------------ | :------------- | :--------------------------------------------------- | :-------------------------------------------------------- |
-| Hidden Gem     | Low (<1.5)    | High (>2.5)    | Top-of-funnel driver undervalued by platform         | **DO NOT PAUSE.** Tag as "TOFU Driver." Consider scaling. |
-| Hollow Victory | High (>3.0)   | Low (<1.5)     | Platform over-attributing (likely brand/retargeting) | **CAP BUDGET.** Investigate incrementality.               |
-| True Winner    | High (>2.5)   | High (>2.5)    | Genuine high performer                               | **SCALE.** Increase budget 20% every 3-5 days.            |
-| True Loser     | Low (<1.0)    | Low (<1.0)     | Inefficient spend                                    | **PAUSE or REDUCE.** Refresh creative or audience.        |
+| Setting | Default |
+| :--- | :--- |
+| Base URL | `https://data.api.attribuly.com` |
+| Authentication | `ApiKey` request header |
+| API version | `v2-4-2` |
+| Attribution model | `linear` |
+| Conversion goal | `purchase` |
+| Page size | `100` |
 
-### Key Metrics Glossary
+See the [developer documentation](https://developer.attribuly.com/) for endpoints and rate limits.
 
-| Metric         | Formula                                          | Description                          |
-| :------------- | :----------------------------------------------- | :----------------------------------- |
-| **ROAS**       | `conversion_value / spend`                       | Attribuly-tracked Return on Ad Spend |
-| **ncROAS**     | `ncPurchase / spend`                             | New Customer ROAS                    |
-| **MER**        | `total_revenue / total_spend`                    | Marketing Efficiency Ratio           |
-| **CPA**        | `spend / conversions`                            | Cost Per Acquisition                 |
-| **CPC**        | `spend / clicks`                                 | Cost Per Click                       |
-| **CPM**        | `(spend / impressions) * 1000`                   | Cost Per 1000 Impressions            |
-| **CTR**        | `(clicks / impressions) * 100%`                  | Click-Through Rate                   |
-| **CVR**        | `(conversions / clicks) * 100%`                  | Conversion Rate                      |
-| **LTV**        | `total_sales / unique_customers`                 | Lifetime Value                       |
-| **Net Profit** | `sales - shipping - spend - COGS - taxes - fees` | True Profit                          |
-| **Net Margin** | `net_profit / sales * 100%`                      | Profit Margin                        |
+## Data and privacy
 
+- The skills are text files. They don't collect data themselves.
+- Your agent requests data from Attribuly and passes the results to the AI model you use. Unless that model runs locally, **your metrics are sent to its provider**. Check the provider's data policy first.
+- If you connect a database, use a read-only account limited to the tables the skills need.
+
+## Limitations
+
+- **Attribution is not incrementality.** It assigns credit for orders but doesn't prove an ad caused them. Use holdout or geo tests for large budget decisions.
+- **Results depend on setup.** Missing UTMs, tracking gaps or product costs will affect ROAS and profit figures.
+- **AI agents make mistakes.** Check key numbers in your Attribuly dashboard before changing budgets.
+- **TikTok Ads has no dedicated skill yet.**
+
+## FAQ
+
+### Why does Meta report more revenue than Shopify attributes to it?
+
+Meta and Shopify use different attribution windows and rules. Meta can count purchases after an ad view as well as a click, while other tools may credit the same order to another channel. Tracking gaps and duplicate events can widen the difference. The `attribution-discrepancy` skill works through these causes.
+
+### Can I use this without an Attribuly Enterprise plan?
+
+You can read and adapt the analysis logic, but the skills need the Attribuly API to work as written, and API access requires Enterprise. The 7-day Enterprise trial includes it.
+
+### Does it work with WooCommerce?
+
+Yes. See the [WooCommerce integration](https://attribuly.com/integrations/woocommerce/).
+
+### Will it change my ad campaigns?
+
+The skills are written to analyze data and make recommendations. What your agent can do also depends on the other tools you've connected, so review its permissions.
+
+## Roadmap
+
+`tiktok-ads-performance` · `creative-fatigue-detector` · `product-performance` · `customer-journey-analysis` · `ltv-analysis`
+
+## Related repositories
+
+| Repository | Use it to | Attribuly account |
+| :--- | :--- | :--- |
+| [`ecom-attribution-skills`](https://github.com/Attribuly-US/ecom-attribution-skills) | Reconcile attribution reports, check pixel and Conversions API deduplication, and measure incrementality from your own data exports | Not needed |
+| [`ecom-seo-geo-skills`](https://github.com/Attribuly-US/ecom-seo-geo-skills) | Audit ecommerce SEO, track AI search visibility and compare competitor policies | Not needed |
+| [`attribuly-setup`](https://github.com/Attribuly-US/attribuly-setup) | Set up Attribuly with help from an AI assistant | Required |
+
+## Help and contributing
+
+- **Setting up Attribuly:** [attribuly-setup](https://github.com/Attribuly-US/attribuly-setup)
+- **Product help:** [Attribuly support](https://support.attribuly.com/en/)
+- **Bugs and ideas:** [open an issue](https://github.com/Attribuly-US/ecommerce-dtc-skills/issues). Don't include API keys or store data.
+
+## License
+
+[Apache 2.0](LICENSE)
